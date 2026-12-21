@@ -1,0 +1,301 @@
+:root {
+  color-scheme: light;
+  --ink: #16204a;
+  --quiet: #515b80;
+  --blue: #1f3fae;
+  --pale: #e8edfb;
+  --line: #a9b8e6;
+  --signal: #ffc83d;
+  --high: #b00d3c;
+  --medium: #8a4b00;
+  --node: 2rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  font: 1.0625rem/1.5 Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Source Sans 3", "DejaVu Sans", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.column {
+  width: 100%;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* The question */
+
+header {
+  background: var(--blue);
+  color: #fff;
+  padding: 1.5rem 0 2rem;
+}
+
+.brand {
+  margin: 0 0 2.25rem;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0;
+  max-width: 17em;
+  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.intro {
+  margin: 1rem 0 2rem;
+  max-width: 36em;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+input::placeholder {
+  color: var(--quiet);
+}
+
+.field button {
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: var(--signal);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.field button:hover {
+  background: #ffd76f;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.examples {
+  margin: 0.6rem 0 0;
+}
+
+.examples button {
+  padding: 0.35rem 0.1rem;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+header :focus-visible {
+  outline-color: #fff;
+}
+
+/* The answer */
+
+main.column {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+#status {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.message,
+.unread {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 0.3rem solid var(--signal);
+  background: #fff6dc;
+}
+
+.unread h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.unread pre {
+  margin: 0.6rem 0 0;
+  font: 0.875rem/1.45 Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  white-space: pre-wrap;
+}
+
+.file {
+  margin-top: 2.5rem;
+}
+
+.file h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.file.clean {
+  margin-top: 1.25rem;
+}
+
+.file > p {
+  margin: 0.15rem 0 0;
+  color: var(--quiet);
+}
+
+.job {
+  margin: 1.25rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* A job is a line, and each problem hangs at the number of its step. */
+
+.track {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track li {
+  position: relative;
+  min-height: var(--node);
+  padding: 0.15rem 0 1rem calc(var(--node) + 0.9rem);
+}
+
+.track li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--node) / 2 - 1.5px);
+  width: 3px;
+  background: var(--line);
+}
+
+.track li:last-child::before {
+  bottom: auto;
+  height: var(--node);
+}
+
+.node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: var(--node);
+  height: var(--node);
+  padding: 0 0.3rem;
+  border: 3px solid var(--blue);
+  border-radius: 1rem;
+  background: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: calc(var(--node) - 6px);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.node.whole {
+  background: var(--blue);
+}
+
+.problem {
+  margin: 0;
+  font-weight: 600;
+}
+
+.severity {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--pale);
+  font-size: 0.875rem;
+}
+
+.severity.high {
+  background: var(--high);
+  color: #fff;
+}
+
+.severity.medium {
+  background: #ffe9bd;
+  color: var(--medium);
+}
+
+.why {
+  margin: 0.1rem 0 0;
+  max-width: 42em;
+}
+
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+footer.column {
+  padding-bottom: 2rem;
+  color: var(--quiet);
+}
+
+footer p {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 32rem) {
+  .brand {
+    margin-bottom: 1.5rem;
+  }
+
+  .field {
+    flex-direction: column;
+  }
+}

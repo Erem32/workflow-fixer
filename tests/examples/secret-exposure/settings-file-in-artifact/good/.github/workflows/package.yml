@@ -1,0 +1,27 @@
+# Example: secret-exposure/settings-file-in-artifact, good version. Made up; never run by GitHub.
+name: Package
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Fine: the program reads the token from its environment; nothing is saved.
+      - env:
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+        run: python -m app.check_api
+      # Fixed: the file that gets uploaded holds only the commit it was built from.
+      - run: |
+          python -m build --outdir build
+          echo "commit = ${{ github.sha }}" > build/version.ini
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: build/

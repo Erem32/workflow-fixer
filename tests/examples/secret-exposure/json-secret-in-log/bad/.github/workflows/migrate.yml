@@ -1,0 +1,20 @@
+# Example: secret-exposure/json-secret-in-log, bad version. Made up; never run by GitHub.
+name: Migrate
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Weakness: DATABASE is one secret that holds {"host": "...", "password": "..."}.
+      # GitHub prints a step's env: in the log and hides only the whole secret there.
+      - env:
+          DB_PASSWORD: ${{ fromJSON(secrets.DATABASE).password }}
+        run: python -m app.migrate

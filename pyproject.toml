@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "workflow-fixer"
+version = "0.1.0"
+description = "Finds security problems in GitHub Actions workflows and repairs them in a pull request."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "PyYAML>=6.0",
+    "fastapi>=0.115",
+    "google-genai>=3.11,<4",  # asks Gemini, only in the worker
+    "httpx2>=2,<3",
+    "PyJWT[crypto]>=2.10,<3",  # signs with the GitHub App's private key
+    "uvicorn>=0.30",
+    # The job scheduler, a project of its own, at exactly one commit. It isn't on PyPI.
+    "distributed-cloud-scheduler @ git+https://github.com/Erem32/Distributed-Cloud-Scheduler@fed493098e905cf67a3eac3ff2455864077a8b52",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "types-PyYAML"]
+
+[project.scripts]
+wg = "workflow_fixer.entry_points.cli:main"
+
+[tool.hatch.metadata]
+allow-direct-references = true  # for the scheduler's address above
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/workflow_fixer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"  # says which tests were skipped, and why
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "tools"]
+plugins = ["pydantic.mypy"]

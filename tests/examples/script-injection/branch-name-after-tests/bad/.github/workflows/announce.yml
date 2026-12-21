@@ -1,0 +1,24 @@
+# Example: script-injection/branch-name-after-tests, bad version. Made up; never run by GitHub.
+name: Announce
+
+# Runs with this repository's secrets, even when a stranger's pull request started Tests.
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      # Safe to paste: GitHub chooses this word, such as "success".
+      - run: echo "Tests ended with ${{ github.event.workflow_run.conclusion }}"
+      # Weakness: whoever opened the pull request chose the branch name, and a name such as
+      # fix$(id) is valid. Here it becomes part of the script.
+      - env:
+          CHAT_WEBHOOK: ${{ secrets.CHAT_WEBHOOK }}
+        run: |
+          curl --data "Tests finished for ${{ github.event.workflow_run.head_branch }}" "$CHAT_WEBHOOK"

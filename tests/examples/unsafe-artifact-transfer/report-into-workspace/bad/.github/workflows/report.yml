@@ -1,0 +1,29 @@
+# Example: unsafe-artifact-transfer/report-into-workspace, bad version. Made up; never run by GitHub.
+name: Report
+
+# Runs with this repository's token, even when a stranger's pull request started Tests.
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Weakness: the files land next to our own. A pull request can put its own
+      # scripts/comment.sh in the report, and the next step runs that one.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: report
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/comment.sh "$(cat pr-number.txt)" report.txt

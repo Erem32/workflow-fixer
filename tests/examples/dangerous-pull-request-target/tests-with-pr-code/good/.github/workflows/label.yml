@@ -1,0 +1,20 @@
+# Example: dangerous-pull-request-target/tests-with-pr-code, good version. Made up; never run by GitHub.
+name: Label
+
+# Safe: this workflow may write, but it only ever runs the repository's own code.
+on: pull_request_target
+
+permissions:
+  contents: read
+  pull-requests: write # to add the label
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      # Without `ref:` this downloads the repository's own default branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Mark as waiting for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/label.sh ${{ github.event.pull_request.number }} needs-review

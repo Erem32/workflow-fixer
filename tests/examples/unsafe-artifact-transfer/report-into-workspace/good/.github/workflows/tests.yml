@@ -1,0 +1,31 @@
+# Example: unsafe-artifact-transfer/report-into-workspace, good version. Made up; never run by GitHub.
+name: Tests
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  # Safe: this runs the pull request's code, but with a read-only token and no secrets.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          echo "${{ github.event.number }}" > pr-number.txt
+          pip install -e . && pytest > report.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report
+          path: "*.txt"
+
+  # Safe: without run-id: this downloads a file of its own run, which has no secrets either.
+  summary:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: report
+      - run: tail -n 1 report.txt

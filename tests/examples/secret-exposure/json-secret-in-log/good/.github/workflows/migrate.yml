@@ -1,0 +1,21 @@
+# Example: secret-exposure/json-secret-in-log, good version. Made up; never run by GitHub.
+name: Migrate
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Fixed: the password is a secret of its own, so GitHub knows it and hides it.
+      # The host is no secret: `vars` holds the repository's public settings.
+      - env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_HOST: ${{ fromJSON(vars.DATABASE).host }}
+        run: python -m app.migrate

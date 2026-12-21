@@ -1,0 +1,98 @@
+# After a push to main, the new version goes online by itself: first the bot's database, worker and
+# lookout, then the website with 0% of the visitors, test, 10%, test, 100%, test. If a test fails, the
+# version before keeps the visitors, worker and lookout go back, and this workflow turns red.
+#
+# Switch it off:  gh variable set DEPLOYS --body off     (the checks still run)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  # The button "Run workflow": for example after Terraform has changed a setting.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time. A newer push waits, it never stops a deploy halfway.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+    with:
+      keep-image: true
+
+  deploy:
+    needs: checks
+    # Azure refuses other branches as well. This only makes it clear earlier.
+    if: github.ref == 'refs/heads/main' && vars.DEPLOYS == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      id-token: write # GitHub's signed note for Azure: this run belongs to main of this repository
+    env:
+      REGISTRY: ${{ vars.AZURE_REGISTRY }}
+    steps:
+      # Nothing from the internet is installed in this job, because it can sign in to Azure.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image
+          path: checked-image
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Push the image, named after its commit
+        id: image
+        run: |
+          image="$REGISTRY.azurecr.io/workflow-fixer:$GITHUB_SHA"
+          az acr login --name "$REGISTRY"
+          # A name always means the same image. So a second run takes the one that is already there.
+          if answer=$(docker manifest inspect "$image" 2>&1); then
+            echo "$image is already there."
+          elif grep --quiet --ignore-case "no such manifest\|manifest unknown" <<< "$answer"; then
+            docker load --input checked-image/image.tar.gz
+            docker tag workflow-fixer:checked "$image"
+            docker push --quiet "$image"
+          else
+            echo "$answer"
+            exit 1
+          fi
+          echo "name=$image" >> "$GITHUB_OUTPUT"
+          version="workflow-fixer--c${GITHUB_SHA:0:7}-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Which version has the visitors now?
+        id: before
+        run: python3 tools/deploy.py before
+
+      - name: Database, worker, lookout, then the website. 0%, test, 10%, test, 100%, test
+        id: go
+        timeout-minutes: 50
+        env:
+          IMAGE: ${{ steps.image.outputs.name }}
+          NEW: ${{ steps.image.outputs.version }}
+          BEFORE: ${{ steps.before.outputs.version }}
+        # exec: if somebody presses "Cancel", GitHub only tells this step's first program. Without
+        # exec that is the shell, and the deploy would go on behind its back.
+        run: exec python3 tools/deploy.py go "$IMAGE" "$NEW" "$BEFORE"
+
+      # The step above goes back by itself. This one is for the case that it was stopped.
+      - name: Make sure that the version before is back
+        if: always() && steps.before.outcome == 'success' && steps.go.outcome != 'success'
+        env:
+          NEW: ${{ steps.image.outputs.version }}
+          BEFORE: ${{ steps.before.outputs.version }}
+        run: |
+          pkill --signal KILL --full "tools/deploy.py go" || true
+          pkill --signal KILL --full "azure.cli" || true
+          python3 tools/deploy.py back "$NEW" "$BEFORE"

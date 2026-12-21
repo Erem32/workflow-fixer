@@ -1,0 +1,15 @@
+# Example: script-injection/branch-name-after-tests, bad version. Made up; never run by GitHub.
+name: Tests
+
+# Safe: for a pull request from a fork, this trigger gives a read-only token and no secrets.
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: pip install -e . && pytest tests/unit

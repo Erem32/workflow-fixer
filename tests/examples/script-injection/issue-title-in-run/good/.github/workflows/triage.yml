@@ -1,0 +1,27 @@
+# Example: script-injection/issue-title-in-run, good version. Made up; never run by GitHub.
+name: Issue triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      # The issue number is safe to paste: GitHub chooses it, not the person opening the issue.
+      - run: |
+          echo "Issue #${{ github.event.issue.number }} opened"
+      - name: Label questions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.issue.title }} # a variable the shell reads as data
+        # Only values GitHub chooses are pasted into the script text.
+        run: |
+          title="$TITLE"
+          if [[ "$title" == *"?"* ]]; then
+            gh issue edit ${{ github.event.issue.number }} --add-label question --repo ${{ github.repository }}
+          fi

@@ -1,0 +1,7 @@
+# Nothing gets into the image unless it is named here. So a new file with secrets, notes or tests
+# stays out by itself.
+*
+!requirements.txt
+!requirements-build.txt
+!src/workflow_fixer
+**/__pycache__

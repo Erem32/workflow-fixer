@@ -1,0 +1,93 @@
+# The whole bot on your own computer, with one command:
+#   docker compose up
+# The passwords here are examples. They only protect containers that nobody else can reach.
+# To change something, copy .env.example to .env.
+
+name: workflow-fixer
+
+# The website and the worker are the same image. Only the command is different.
+x-ours: &ours
+  image: workflow-fixer:local
+  pull_policy: never # this name isn't on the internet. `setup` builds it
+  read_only: true
+  mem_limit: 1g
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+x-database-address: &database-address
+  DATABASE_URL: postgresql+psycopg://fixer:example-only-for-this-computer@database:5432/fixer
+
+services:
+  database:
+    # Version 17. As in the Dockerfile, the digest names exactly one image.
+    image: postgres:17@sha256:d74eeac9a635390a49bc21bd49fccd973de707e2a53a76ac49b552b8712ec46f
+    environment:
+      POSTGRES_USER: fixer
+      POSTGRES_PASSWORD: example-only-for-this-computer
+      POSTGRES_DB: fixer
+    volumes:
+      - jobs:/var/lib/postgresql/data
+    networks: [inside] # no port: only the containers below can reach it
+    healthcheck:
+      # With an address, because PostgreSQL restarts once while it is set up. Until then it
+      # doesn't listen there.
+      test: pg_isready --quiet --host 127.0.0.1 --username fixer --dbname fixer
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Builds the image, creates or updates the tables, then ends.
+  setup:
+    <<: *ours
+    build: .
+    pull_policy: build
+    command: python -m distributed_cloud_scheduler.migrate
+    environment: *database-address
+    networks: [inside]
+    depends_on:
+      database: { condition: service_healthy }
+
+  website:
+    <<: *ours
+    environment:
+      <<: *database-address
+      WORKFLOW_FIXER_WEBHOOK_SECRET: ${WORKFLOW_FIXER_WEBHOOK_SECRET:-example-only-for-this-computer}
+      ALLOWED_PROJECTS: ${ALLOWED_PROJECTS:-actions/checkout}
+      WORKFLOW_FIXER_GITHUB_TOKEN: ${WORKFLOW_FIXER_GITHUB_TOKEN:-}
+    ports:
+      - 127.0.0.1:${WEBSITE_PORT:-8010}:8000
+    networks: [inside, outside]
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+  worker:
+    <<: *ours
+    command: python -m workflow_fixer.bot.worker
+    environment:
+      <<: *database-address
+      WORKFLOW_FIXER_GITHUB_TOKEN: ${WORKFLOW_FIXER_GITHUB_TOKEN:-}
+      WORKFLOW_FIXER_APP_ID: ${WORKFLOW_FIXER_APP_ID:-}
+      WORKFLOW_FIXER_APP_KEY_FILE: /run/secrets/app-key
+      # Empty: the bot only shows problems and opens no pull request.
+      REPAIR_PROJECTS: ${REPAIR_PROJECTS:-}
+    # Only the worker gets the GitHub App's private key, as a file it can't change.
+    secrets: [app-key]
+    networks: [inside, outside]
+    # After the signal to stop, a job gets 20 seconds to finish. Docker must wait longer than that.
+    stop_grace_period: 30s
+    restart: unless-stopped
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+networks:
+  inside:
+    internal: true # no way to the internet
+  outside:
+
+volumes:
+  jobs:
+
+secrets:
+  app-key:
+    # Without a GitHub App, this is an empty file.
+    file: ${WORKFLOW_FIXER_APP_KEY_FILE:-/dev/null}

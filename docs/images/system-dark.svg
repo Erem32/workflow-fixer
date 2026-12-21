@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 540" width="1060" height="540" role="img" aria-label="A push goes from GitHub to the website in Azure and becomes a job in PostgreSQL. KEDA starts the worker, which asks Gemini, checks the repair and opens a pull request." font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15">
+<rect x="20" y="50" width="130" height="50" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<text x="85.0" y="80.0" fill="#e6edf3" text-anchor="middle" font-weight="600">A visitor</text>
+<rect x="20" y="140" width="130" height="350" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<text x="85.0" y="291.5" fill="#e6edf3" text-anchor="middle" font-weight="600">GitHub</text>
+<text x="85.0" y="310.5" fill="#9198a1" text-anchor="middle" font-size="13">a person reads the</text>
+<text x="85.0" y="329.5" fill="#9198a1" text-anchor="middle" font-size="13">pull request</text>
+<text x="85.0" y="348.5" fill="#9198a1" text-anchor="middle" font-size="13">and merges it</text>
+<rect x="310" y="20" width="510" height="500" fill="none" stroke="#9198a1" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="322" y="40" fill="#9198a1" font-size="13">Azure</text>
+<rect x="340" y="60" width="150" height="112" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<text x="415.0" y="102.0" fill="#e6edf3" text-anchor="middle" font-weight="600">Website</text>
+<text x="415.0" y="121.0" fill="#9198a1" text-anchor="middle" font-size="13">scans projects,</text>
+<text x="415.0" y="140.0" fill="#9198a1" text-anchor="middle" font-size="13">receives pushes</text>
+<path d="M640 69 v94 a75.0 9 0 0 0 150 0 v-94 a75.0 9 0 0 0 -150 0 a75.0 9 0 0 0 150 0" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<text x="715.0" y="126.0" fill="#e6edf3" text-anchor="middle" font-weight="600">PostgreSQL</text>
+<text x="715.0" y="145.0" fill="#9198a1" text-anchor="middle" font-size="13">jobs, results</text>
+<rect x="340" y="218" width="150" height="56" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<text x="415.0" y="241.5" fill="#e6edf3" text-anchor="middle" font-weight="600">Lookout</text>
+<text x="415.0" y="260.5" fill="#9198a1" text-anchor="middle" font-size="13">every 5 minutes</text>
+<rect x="640" y="252" width="150" height="56" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<text x="715.0" y="275.5" fill="#e6edf3" text-anchor="middle" font-weight="600">KEDA</text>
+<text x="715.0" y="294.5" fill="#9198a1" text-anchor="middle" font-size="13">every 30 seconds</text>
+<rect x="340" y="390" width="450" height="76" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<text x="565.0" y="423.5" fill="#e6edf3" text-anchor="middle" font-weight="600">Worker</text>
+<text x="565.0" y="442.5" fill="#9198a1" text-anchor="middle" font-size="13">finds the problems, writes the repair, checks the repair</text>
+<rect x="930" y="390" width="110" height="76" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<text x="985.0" y="423.5" fill="#e6edf3" text-anchor="middle" font-weight="600">Gemini</text>
+<text x="985.0" y="442.5" fill="#9198a1" text-anchor="middle" font-size="13">free plan</text>
+<path d="M150 75 L340 75" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<path d="M340 75 L331 71 L331 79 Z" fill="#e6edf3"/>
+<text x="230" y="68" fill="#9198a1" text-anchor="middle" font-size="13">scans a public project</text>
+<path d="M150 155 L340 155" fill="none" stroke="#79b8ff" stroke-width="2"/>
+<path d="M340 155 L331 151 L331 159 Z" fill="#79b8ff"/>
+<text x="230" y="148" fill="#9198a1" text-anchor="middle" font-size="13">1. signed message</text>
+<path d="M490 95 L640 95" fill="none" stroke="#79b8ff" stroke-width="2"/>
+<path d="M640 95 L631 91 L631 99 Z" fill="#79b8ff"/>
+<text x="562" y="88" fill="#9198a1" text-anchor="middle" font-size="13">2. saves a job</text>
+<path d="M340 246 L150 246" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<path d="M150 246 L159 250 L159 242 Z" fill="#e6edf3"/>
+<text x="230" y="239" fill="#9198a1" text-anchor="middle" font-size="13">newest commit?</text>
+<path d="M490 246 L588 246 L588 122 L640 122" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<path d="M640 122 L631 118 L631 126 Z" fill="#e6edf3"/>
+<text x="496" y="263" fill="#9198a1" font-size="13">if it was missed</text>
+<path d="M715 252 L715 172" fill="none" stroke="#79b8ff" stroke-width="2"/>
+<path d="M715 172 L719 181 L711 181 Z" fill="#79b8ff"/>
+<text x="723" y="208" fill="#9198a1" font-size="13">3. any work?</text>
+<path d="M715 308 L715 390" fill="none" stroke="#79b8ff" stroke-width="2"/>
+<path d="M715 390 L711 381 L719 381 Z" fill="#79b8ff"/>
+<text x="723" y="354" fill="#9198a1" font-size="13">4. starts it</text>
+<path d="M615 390 L615 148 L640 148" fill="none" stroke="#79b8ff" stroke-width="2"/>
+<path d="M640 148 L631 144 L631 152 Z" fill="#79b8ff"/>
+<text x="607" y="340" fill="#9198a1" text-anchor="end" font-size="13">5. takes the job</text>
+<path d="M790 415 L930 415" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<path d="M930 415 L921 411 L921 419 Z" fill="#e6edf3"/>
+<text x="875" y="408" fill="#9198a1" text-anchor="middle" font-size="13">a question</text>
+<path d="M930 443 L790 443" fill="none" stroke="#e6edf3" stroke-width="1.3"/>
+<path d="M790 443 L799 447 L799 439 Z" fill="#e6edf3"/>
+<text x="875" y="460" fill="#9198a1" text-anchor="middle" font-size="13">a few values</text>
+<path d="M340 412 L150 412" fill="none" stroke="#79b8ff" stroke-width="2"/>
+<path d="M150 412 L159 416 L159 408 Z" fill="#79b8ff"/>
+<text x="230" y="405" fill="#9198a1" text-anchor="middle" font-size="13">6. notes on the lines</text>
+<path d="M340 446 L150 446" fill="none" stroke="#79b8ff" stroke-width="2"/>
+<path d="M150 446 L159 450 L159 442 Z" fill="#79b8ff"/>
+<text x="230" y="463" fill="#9198a1" text-anchor="middle" font-size="13">7. pull request</text>
+<text x="565" y="500" fill="#9198a1" text-anchor="middle" font-size="13">Also here: Key Vault for the secrets, a registry for the images, logs</text>
+<path d="M848 112 L793 112" fill="none" stroke="#e6edf3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="854" y="98" fill="#e6edf3" font-size="13">The job tables and the</text>
+<text x="854" y="116" fill="#e6edf3" font-size="13">worker's loop come from</text>
+<text x="854" y="134" fill="#e6edf3" font-size="13">my own scheduler</text>
+</svg>

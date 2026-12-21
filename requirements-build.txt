@@ -1,0 +1,3 @@
+# Only used while the image is built: it turns the scheduler's source into a package.
+# Written by tools/lock_requirements.py.
+setuptools==84.2.1 --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2

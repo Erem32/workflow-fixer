@@ -1,0 +1,14 @@
+# Example: unpinned-action/reusable-workflow-by-branch, bad version. Made up; never run by GitHub.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # A whole job taken from another repository, by branch: it changes with every push there.
+    uses: example-org/shared-workflows/.github/workflows/python-tests.yml@main

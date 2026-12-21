@@ -1,0 +1,14 @@
+# Example: unpinned-action/reusable-workflow-by-branch, good version. Made up; never run by GitHub.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # example-org is made up, so this commit SHA is a made-up placeholder too.
+    uses: example-org/shared-workflows/.github/workflows/python-tests.yml@0123456789abcdef0123456789abcdef01234567

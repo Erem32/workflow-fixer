@@ -1,0 +1,29 @@
+# Example: dangerous-pull-request-target/pr-code-after-tests, bad version. Made up; never run by GitHub.
+name: End-to-end tests
+
+# Runs with this repository's secrets, even when a stranger's pull request started Tests.
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      # Safe: here the commit is only text, and nothing is downloaded.
+      - env:
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
+        run: echo "Tests finished for $COMMIT"
+      # Weakness: this downloads the pull request's code, and the next step runs it with a secret.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          # Since v7, checkout refuses a fork's code here unless this is set.
+          allow-unsafe-pr-checkout: true
+      - env:
+          API_KEY: ${{ secrets.TEST_API_KEY }}
+        run: pip install -e . && pytest tests/e2e

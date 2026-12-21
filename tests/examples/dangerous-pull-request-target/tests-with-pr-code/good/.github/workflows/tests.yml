@@ -1,0 +1,18 @@
+# Example: dangerous-pull-request-target/tests-with-pr-code, good version. Made up; never run by GitHub.
+name: Tests
+
+# Safe: for a pull request from a fork, this trigger gives a read-only token and no secrets.
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # The same pull request code as in the bad version, where it can do no harm.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: pip install -e . && pytest

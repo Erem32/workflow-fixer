@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>workflow-fixer: check a project's GitHub workflows</title>
+    <meta name="description" content="Finds security problems in the GitHub Actions workflows of a public project.">
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="column">
+        <p class="brand">workflow-fixer</p>
+        <h1>Find the weak steps in a project’s GitHub workflows</h1>
+        <p class="intro">
+          Workflows are files that tell GitHub what to run after each change. A weak one can hand a
+          stranger your secrets. Six rules read the files here. Nothing in them is ever run.
+        </p>
+        <form id="form">
+          <label for="project">Public GitHub project</label>
+          <div class="field">
+            <input id="project" name="project" type="text" placeholder="owner/name" required
+              maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <button id="check" type="submit">Check workflows</button>
+          </div>
+        </form>
+        <p class="examples">
+          Try
+          <button type="button" data-project="actions/checkout">actions/checkout</button>
+          or
+          <button type="button" data-project="pallets/flask">pallets/flask</button>
+        </p>
+      </div>
+    </header>
+    <main class="column">
+      <p id="status" role="status"></p>
+      <div id="result"></div>
+      <noscript>This page needs JavaScript to show a result.</noscript>
+    </main>
+    <footer class="column">
+      <p>
+        The rules read one file at a time and know six kinds of problems. If they find nothing,
+        that doesn’t prove a workflow is safe.
+      </p>
+      <p>Each change to this website goes online by itself, after its tests have passed.</p>
+    </footer>
+  </body>
+</html>
