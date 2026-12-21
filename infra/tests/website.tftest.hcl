@@ -128,7 +128,7 @@ run "only_the_main_branch_may_deploy_and_only_this_app" {
   assert {
     condition = (
       azurerm_federated_identity_credential.main_branch.subject ==
-      "repo:Erem32@132610144/workflow-fixer@1502729193:ref:refs/heads/main"
+      "repo:Erem32@132610144/workflow-fixer@1505685634:ref:refs/heads/main"
     )
     error_message = "Azure must trust exactly the main branch of exactly this repository."
   }
