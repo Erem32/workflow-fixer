@@ -35,7 +35,8 @@ jobs:
       contents: read
       id-token: write # GitHub's signed note for Azure: this run belongs to main of this repository
     env:
-      REGISTRY: ${{ vars.AZURE_REGISTRY }}
+      # The four AZURE names aren't passwords. They are stored so that the public log hides them.
+      REGISTRY: ${{ secrets.AZURE_REGISTRY }}
     steps:
       # Nothing from the internet is installed in this job, because it can sign in to Azure.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -47,9 +48,9 @@ jobs:
           path: checked-image
       - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Push the image, named after its commit
         id: image

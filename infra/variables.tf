@@ -28,7 +28,7 @@ variable "registry_size" {
 variable "github_repository" {
   description = "Whose main branch may deploy. GitHub adds both ID numbers, and Azure doesn't complain about a wrong name."
   type        = string
-  default     = "Erem32@132610144/workflow-fixer@1502729193"
+  default     = "Erem32@132610144/workflow-fixer@1505685634"
 
   validation {
     condition     = can(regex("^[\\w.-]+@[0-9]+/[\\w.-]+@[0-9]+$", var.github_repository))

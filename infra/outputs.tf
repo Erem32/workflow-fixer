@@ -14,6 +14,6 @@ output "environment_mode" {
 }
 
 output "deploy_client_id" {
-  description = "The name GitHub signs in with. Not a password. It belongs into the GitHub variable AZURE_CLIENT_ID."
+  description = "The name GitHub signs in with. Not a password. It belongs into the GitHub secret AZURE_CLIENT_ID."
   value       = azurerm_user_assigned_identity.deploy.client_id
 }

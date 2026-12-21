@@ -40,7 +40,8 @@ Terraform's own notes (the state) lie in a storage account that is created once 
    az containerapp ingress traffic set -n workflow-fixer -g workflow-fixer --revision-weight <name>=100
    ```
 
-7. Set the GitHub variables that `deploy.yml` uses, and `DEPLOYS` to `on`.
+7. At GitHub, set the four `AZURE_…` secrets that `deploy.yml` uses, and the variable `DEPLOYS` to `on`. The four aren't passwords, but as secrets they
+   don't show up in public logs.
 
 ## How a deploy works
 

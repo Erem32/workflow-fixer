@@ -439,7 +439,13 @@ def test_the_workflow_only_deploys_from_main() -> None:
     assert "github.ref == 'refs/heads/main'" in job["if"]
     assert "environment" not in job  # it would change the name that Azure trusts
     assert "terraform" not in json.dumps(job).lower()
-    assert "secrets." not in text
+    # Only names, hidden from the public log. A password or a key has no place here.
+    assert sorted(re.findall(r"secrets\b[^\s}]*", text)) == [
+        "secrets.AZURE_CLIENT_ID",
+        "secrets.AZURE_REGISTRY",
+        "secrets.AZURE_SUBSCRIPTION_ID",
+        "secrets.AZURE_TENANT_ID",
+    ]
     [go] = [step["run"] for step in job["steps"] if step.get("id") == "go"]
     assert go.startswith("exec ")  # otherwise "Cancel" doesn't reach it
 
