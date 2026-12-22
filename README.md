@@ -1,6 +1,6 @@
 # workflow-fixer
 
-**Finds security holes in GitHub Actions workflows, repairs them, and opens a pull request.**
+**AI-powered auto-fix bot for GitHub Actions security. It finds the holes, writes the repairs and opens the pull requests.**
 
 [![CI](https://github.com/Erem32/workflow-fixer/actions/workflows/deploy.yml/badge.svg)](https://github.com/Erem32/workflow-fixer/actions/workflows/deploy.yml)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
@@ -11,9 +11,16 @@
 [Setup](docs/setup.md) ·
 [Deployment](docs/deployment.md)
 
-A workflow tells GitHub what to run after a change. One careless line in it can give a stranger your access tokens. workflow-fixer reads the workflows
-after every push, marks each problem on its line, and suggests a repair. An AI helps with the difficult ones, plain code checks every change it makes, and
-a person decides whether to merge.
+A workflow tells GitHub what to run after a change. One careless line in it can give a stranger your access tokens. workflow-fixer scans the workflows
+after every push, marks each problem on its line, and opens pull requests with repairs. Gemini works out the difficult ones, plain code checks every change
+it makes, and a person decides whether to merge.
+
+- **30 seconds from a push to the result on GitHub**, measured live in Azure, or 53 when the website first has to wake from zero.
+- **Survives a worker killed mid-job.** It runs on [my own PostgreSQL job scheduler](https://github.com/Erem32/Distributed-Cloud-Scheduler). Another worker
+  took over and the job ended with exactly one result.
+- **AI that is never trusted.** Gemini returns only a few values. Code writes them in and proves that nothing else in the file has changed.
+- **Deploys that roll themselves back.** Every push to `main` goes live in steps of 0%, 10% and 100%, with a test at each.
+- **Over 1,600 automatic tests**, about 150 of them against a real PostgreSQL.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/system-dark.svg">
@@ -55,8 +62,8 @@ bot's real repair from a test project. It moves the title into a variable, where
 
 ### In the browser
 
-Open the [live scanner](https://workflow-fixer.politerock-632828c4.germanywestcentral.azurecontainerapps.io) and type a public project. There is nothing to
-install. It sleeps while nobody uses it, so the first visit takes about half a minute.
+Open the [live scanner](https://workflow-fixer.politerock-632828c4.germanywestcentral.azurecontainerapps.io) and type any public project. There is nothing
+to install, and a project like pallets/flask takes about a second. It scales to zero while nobody uses it, so the first visit can take about half a minute.
 
 <img alt="The scanner's result for actions/checkout: 25 problems in 7 files" src="docs/images/scanner.png" width="720">
 
