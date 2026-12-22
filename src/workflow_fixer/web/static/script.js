@@ -110,6 +110,12 @@ function showMessage(message, heading = "No result") {
   result.replaceChildren(element("p", "message", message));
 }
 
+// "github.com/owner/name/tree/main" -> "owner/name". The server refuses what isn't a project.
+function projectName(text) {
+  const address = text.match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([^/?#]+\/[^/?#]+)/i);
+  return (address ? address[1] : text).replace(/(?:\.git)?\/?$/, "");
+}
+
 async function check(project) {
   checkButton.disabled = true;
   statusLine.textContent = visible(`Checking ${project} …`);
@@ -134,7 +140,7 @@ async function check(project) {
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!checkButton.disabled) {
-    check(input.value.trim().replace(/^https:\/\/github\.com\//, ""));
+    check(projectName(input.value.trim()));
   }
 });
 
