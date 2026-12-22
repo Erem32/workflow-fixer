@@ -47,7 +47,7 @@ def _migrated_database() -> str:
     if not address:
         if os.environ.get("CI"):
             pytest.fail("CI must run the database tests, but TEST_DATABASE_URL is missing")
-        pytest.skip("needs a PostgreSQL in TEST_DATABASE_URL, see README.md")
+        pytest.skip("needs a PostgreSQL in TEST_DATABASE_URL, see docs/setup.md")
     # The tests empty the tables, so they refuse a database that could be a real one.
     if not (make_url(address).database or "").endswith("_test"):
         pytest.fail("the name of the database in TEST_DATABASE_URL must end in _test")
